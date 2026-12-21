@@ -47,3 +47,9 @@ _deps
 
 # VSCode
 .vscode
+
+#neocmakelsp
+.cache
+
+#build
+build/
