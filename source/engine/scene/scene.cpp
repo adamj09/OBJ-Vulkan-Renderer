@@ -10,10 +10,10 @@ void Scene::save() {}
 void Scene::load() {}
 
 void Scene::loadModels(Device &device) {
-  std::shared_ptr<Renderer::Model> spongebob =
+  std::shared_ptr<Renderer::Model> teapot =
       Renderer::Model::createModelFromFile(
-          device, std::string(PROJECT_ROOT) + "/source/models/spongebob.obj");
-  models[spongebob->getId()] = spongebob;
+          device, std::string(PROJECT_ROOT) + "/source/models/utah_teapot.obj");
+  models[teapot->getId()] = teapot;
 
   std::shared_ptr<Renderer::Model> smoothVase =
       Renderer::Model::createModelFromFile(
@@ -24,12 +24,12 @@ void Scene::loadModels(Device &device) {
 void Scene::loadTexturesWithSampler(Device &device, unsigned int samplerId) {
   assert(samplers.count(samplerId) != 0 && "No sampler with given ID exists.");
 
-  std::shared_ptr<Renderer::Texture> spongeTexture =
+  std::shared_ptr<Renderer::Texture> swiss =
       Renderer::Texture::createTextureFromFile(
           device, std::string(PROJECT_ROOT) +
-                      "/source/textures/spongebob/spongebob.png");
-  spongeTexture->samplerId = samplerId;
-  textures[spongeTexture->getId()] = spongeTexture;
+                      "/source/textures/Falensee_switzerland.jpg");
+  swiss->samplerId = samplerId;
+  textures[swiss->getId()] = swiss;
 
   std::shared_ptr<Renderer::Texture> sampleImage =
       Renderer::Texture::createTextureFromFile(

@@ -39,7 +39,9 @@ RenderSystem::~RenderSystem() {
 
 void RenderSystem::setupScene() {
   // All of the below is temporary scene setup for testing, these actions should
-  // rather be done in a menu by the user. Diffuse texture sampler
+  // perhaps rathers be done in a menu by the user in future releases?
+
+  // Diffuse texture sampler
   Sampler::SamplerConfig textureSamplerConfig{};
   textureSamplerConfig.anisotropyEnable = VK_TRUE;
   textureSamplerConfig.maxAnisotropy = 16.f;
@@ -51,20 +53,23 @@ void RenderSystem::setupScene() {
   scene.loadTexturesWithSampler(device, 0);
   scene.loadModels(device);
 
-  // spongebob object
+  // Utah teapot
   scene.createObject();
-  scene.objects.at(0).objectInfo.modelId = 0;   // spongebob model
-  scene.objects.at(0).objectInfo.diffuseId = 0; // spongebob texture
+  scene.objects.at(0).objectInfo.modelId = 0;   // model
+  scene.objects.at(0).objectInfo.diffuseId = 0; // texture
   scene.objects.at(0).transform.translation = {1.5f, .5f, 0.f};
+  scene.objects.at(0).transform.scale = {.5f, .5f, .5f};
   scene.objects.at(0).transform.rotation = {glm::radians(180.f), 0.f, 0.f};
 
+  // Another Utah teapot
   scene.createObject();
-  scene.objects.at(1).objectInfo.modelId = 0;   // spongebob model
-  scene.objects.at(1).objectInfo.diffuseId = 0; // spongebob texture
-  scene.objects.at(1).transform.translation = {1.5f, .5f, 15.f};
+  scene.objects.at(1).objectInfo.modelId = 0;   // model
+  scene.objects.at(1).objectInfo.diffuseId = 0; // texture
+  scene.objects.at(1).transform.translation = {1.5f, .5f, 8.f};
+  scene.objects.at(1).transform.scale = {.5f, .2f, .5f};
   scene.objects.at(1).transform.rotation = {glm::radians(180.f), 0.f, 0.f};
 
-  // sample object
+  // Vase
   scene.createObject();
   scene.objects.at(2).objectInfo.modelId = 1;   // sample model
   scene.objects.at(2).objectInfo.diffuseId = 1; // sample texture
