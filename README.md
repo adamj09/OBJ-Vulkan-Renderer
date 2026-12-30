@@ -4,7 +4,7 @@ This was a high school project created in 2023 for learning purposes. Before del
 These resources influenced the development of this project the most, though others were also used:
 - [Brendan Galea's Vulkan Tutorial](https://www.youtube.com/watch?v=Y9U9IE0gVHA&list=PL8327DO66nu9qYVKLDmdLW_84-yE4auCR): for learning how to structure an object-oriented renderer, which helped improve my understanding of renderers and their design philosophy tremendously.
 - [Vulkan Tutorial](https://vulkan-tutorial.com/): for getting started learning the basics of Vulkan - at a high level.
-- Of course, Vulkan's [documentation](https://docs.vulkan.org/spec/latest/index.html) and [specification](https://registry.khronos.org/vulkan/specs/), for a deeper understanding of the Vulkan API, extremely useful for debugging. 
+- Of course, Vulkan's [documentation](https://docs.vulkan.org/spec/latest/index.html), for a deeper understanding of the Vulkan API, extremely useful for debugging. 
 
 # Goals (as of December 2026)
 This project is no longer seeing any major work, and hasn't since ~June 2023. However, I do want to do the following when I have time:
