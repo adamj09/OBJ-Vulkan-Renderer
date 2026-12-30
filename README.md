@@ -1,5 +1,5 @@
 # About
-This was a high school project created in 2023 for learning purposes. Before delving into this, I had no experience in C++, Vulkan, or computer graphics for that matter. As such, much of the code is derived from external resources and has been modified to my liking. While I would approach things differently if I were to recreate this program today, I'm still happy with the outcome.
+This was a high school project created in 2023 for learning purposes. Before delving into this, I had no experience in C++, Vulkan, or computer graphics for that matter. As such, much of the code is derived from external resources. While I would approach things differently if I were to recreate this program today, I'm still happy with the outcome.
 
 These resources influenced the development of this project the most, though others were also used:
 - [Brendan Galea's Vulkan Tutorial](https://www.youtube.com/watch?v=Y9U9IE0gVHA&list=PL8327DO66nu9qYVKLDmdLW_84-yE4auCR): for learning how to structure an object-oriented renderer, which helped improve my understanding of renderers and their design philosophy tremendously.
