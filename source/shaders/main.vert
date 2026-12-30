@@ -14,18 +14,33 @@ layout(set = 0, binding = 0) uniform sceneUbo{
   mat4 projection;
   mat4 view;
   mat4 inverseView;
+
+  bool enableOcclusionCulling;
+  bool enableFrustumCulling;
+
+  vec3 planeNormals;
+  vec3 planePoints;
+
+  uint instanceCount;
 } globalUBO;
 
-layout(set = 0, binding = 1) uniform modelDubo{
+layout(set = 0, binding = 1) uniform objectDubo{
+  uint modelId;
+  uint diffuseId;
+
+  uint boundSphereRadius;
+  vec3 boundingSphereCenter;
+} object;
+
+layout(push_constant) uniform Push {
   mat4 modelMatrix;
   mat4 normalMatrix;
-  uint textureIndex;
-} model;
+} push;
 
 void main(){
-  vec4 positionWorld = model.modelMatrix * vec4(inPosition, 1.0);
+  vec4 positionWorld = push.modelMatrix * vec4(inPosition, 1.0);
   gl_Position = globalUBO.projection * globalUBO.view * positionWorld;
-  fragNormalWorld = normalize(mat3(model.normalMatrix) * inNormal);
+  fragNormalWorld = normalize(mat3(push.normalMatrix) * inNormal);
   fragPosWorld = positionWorld.xyz;
   fragColor = inColor;
   fragTexCoord = inTexCoord;

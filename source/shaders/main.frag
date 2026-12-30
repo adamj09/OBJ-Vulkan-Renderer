@@ -11,20 +11,34 @@ layout(set = 0, binding = 0) uniform sceneUbo{
   mat4 projection;
   mat4 view;
   mat4 inverseView;
+
+  bool enableOcclusionCulling;
+  bool enableFrustumCulling;
+
+  vec3 planeNormals;
+  vec3 planePoints;
+
+  uint instanceCount;
 } globalUBO;
 
-layout(set = 0, binding = 1) uniform modelDubo{
-  mat4 modelMatrix;
-  mat4 normalMatrix;
-  uint textureIndex;
-} model;
+layout(set = 0, binding = 1) uniform objectDubo{
+  uint modelId;
+  uint diffuseId;
+
+  uint boundSphereRadius;
+  vec3 boundingSphereCenter;
+} object;
 
 layout(set = 0, binding = 2) uniform sampler texSampler;
 layout(set = 0, binding = 3) uniform texture2D textures[1];
 
-void main(){
-    vec3 cameraPosWorld = globalUBO.inverseView[3].xyz;
-    vec3 viewDirection = normalize(cameraPosWorld - inFragPosWorld);
+layout(push_constant) uniform Push {
+  mat4 modelMatrix;
+  mat4 normalMatrix;
+} push;
 
-    outColor = texture(sampler2D(textures[model.textureIndex], texSampler), inFragTexCoord);
+void main(){
+  vec3 cameraPosWorld = globalUBO.inverseView[3].xyz;
+  vec3 viewDirection = normalize(cameraPosWorld - inFragPosWorld);
+  outColor = texture(sampler2D(textures[object.diffuseId], texSampler), inFragTexCoord);
 }

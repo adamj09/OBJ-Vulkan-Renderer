@@ -3,52 +3,52 @@
 #include "engine/device/device.hpp"
 #include "engine/swap_chain/swap_chain.hpp"
 #include "engine/window/window.hpp"
-#include "engine/systems/render_system/render_system.hpp"
 
+#include <cassert>
 #include <memory>
 #include <vector>
-#include <cassert>
 
-namespace Renderer{
-    class Renderer{
-        public:
-            Renderer(Device& device, Window& window);
-            ~Renderer();
-            
-            int getCurrentFrameIndex() { return currentFrameIndex; }
-            VkRenderPass getSwapChainRenderPass() { return swapChain->getRenderPass(); }
-            float getAspectRatio() const { return swapChain->extentAspectRatio(); }
+namespace Renderer {
+class Renderer {
+public:
+  Renderer(Device &device, Window &window);
+  ~Renderer();
 
-            VkCommandBuffer getCurrentCommandBuffer() const {
-                assert(isFrameStarted && "Cannot get command buffer when a frame is not in progress.");
-                return commandBuffers[currentFrameIndex];
-            }
+  int getCurrentFrameIndex() { return currentFrameIndex; }
+  VkRenderPass getSwapChainRenderPass() { return swapChain->getRenderPass(); }
+  float getAspectRatio() const { return swapChain->extentAspectRatio(); }
 
-            int getFrameIndex() const {
-                assert(isFrameStarted && "Cannot get frame index when a frame is not in progress.");
-                return currentFrameIndex;
-            }
+  VkCommandBuffer getCurrentCommandBuffer() const {
+    assert(isFrameStarted &&
+           "Cannot get command buffer when a frame is not in progress.");
+    return commandBuffers[currentFrameIndex];
+  }
 
-            VkCommandBuffer beginFrame();
-            void endFrame();
+  int getFrameIndex() const {
+    assert(isFrameStarted &&
+           "Cannot get frame index when a frame is not in progress.");
+    return currentFrameIndex;
+  }
 
-            void beginSwapChainRenderPass(VkCommandBuffer commandBuffer);
-            void endSwapChainRenderPass(VkCommandBuffer commandBuffer);
+  VkCommandBuffer beginFrame();
+  void endFrame();
 
-        private:
-            void recreateSwapChain();
-            void createCommandBuffers();
-            void freeCommandBuffers();
+  void beginSwapChainRenderPass(VkCommandBuffer commandBuffer);
+  void endSwapChainRenderPass(VkCommandBuffer commandBuffer);
 
+private:
+  void recreateSwapChain();
+  void createCommandBuffers();
+  void freeCommandBuffers();
 
-            Device& device;
-            Window& window;
+  Device &device;
+  Window &window;
 
-            std::unique_ptr<SwapChain> swapChain;
-            std::vector<VkCommandBuffer> commandBuffers;
+  std::unique_ptr<SwapChain> swapChain;
+  std::vector<VkCommandBuffer> commandBuffers;
 
-            uint32_t currentImageIndex;
-            int currentFrameIndex{0};
-            bool isFrameStarted{false};
-    };
-}
+  uint32_t currentImageIndex;
+  int currentFrameIndex{0};
+  bool isFrameStarted{false};
+};
+} // namespace Renderer

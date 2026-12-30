@@ -44,3 +44,12 @@ _deps
 *.ninja_deps
 *.ninja_log
 *.ninja
+
+# VSCode
+.vscode
+
+#neocmakelsp
+.cache
+
+#build
+build/
