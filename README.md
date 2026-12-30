@@ -12,4 +12,4 @@ This project is no longer seeing any major work, and hasn't since ~June 2023. Ho
 - Implement proper exception handling. Currently, the entire program is wrapped in a single try-catch block, so recoverable errors are not currently dealt with. While there are few recoverable errors (this is mostly Vulkan boilerplate), stuff like failing to load a an obj file could be better handled. 
 
 # Running the Project
-To run, make sure you have vcpkg, the Vulkan SDK, and CMake installed (with both their environment variables set). Use CMake to compile the program. Use the CMake release presets for optimal performance; debug presets to enable validation layers and other useful stuff if you'd like to modify the program.
+To run, make sure you have vcpkg, the Vulkan SDK, CMake, and a C++ compiler installed (with both their environment variables set). Use CMake to build the program. Use the CMake release presets for optimal performance; debug presets to enable validation layers and other useful stuff if you'd like to modify the program.
