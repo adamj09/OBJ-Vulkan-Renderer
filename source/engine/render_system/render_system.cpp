@@ -18,9 +18,6 @@ RenderSystem::RenderSystem(Device &device, VkRenderPass renderPass)
   createDrawIndirectCommands();
 
   createUniformBuffers();
-  // createVertexBuffers();
-  // createIndexBuffer();
-
   setupDescriptorSets();
 
   createGraphicsPipelineLayout();

@@ -14,7 +14,7 @@ SwapChain::SwapChain(Device &device, VkExtent2D windowExtent)
 
 SwapChain::SwapChain(Device &device, VkExtent2D extent,
                      std::shared_ptr<SwapChain> previous)
-    : device{device}, windowExtent{windowExtent}, oldSwapChain{previous} {
+    : device{device}, windowExtent{extent}, oldSwapChain{previous} {
   initSwapChain();
   oldSwapChain = nullptr;
 }
@@ -122,7 +122,7 @@ void SwapChain::createSwapChain() {
 }
 
 void SwapChain::createImageViews() {
-  VkExtent2D swapChainExtent = swapChainExtent;
+  VkExtent2D swapChainExtent = getSwapChainExtent();
   swapChainImageViews.resize(getImageCount());
 
   for (size_t i = 0; i < swapChainImages.size(); i++)
