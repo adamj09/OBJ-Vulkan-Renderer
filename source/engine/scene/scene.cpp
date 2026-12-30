@@ -5,10 +5,6 @@
 namespace Renderer {
 Scene::Scene() {}
 
-void Scene::save() {}
-
-void Scene::load() {}
-
 void Scene::loadModels(Device &device) {
   std::shared_ptr<Renderer::Model> teapot =
       Renderer::Model::createModelFromFile(

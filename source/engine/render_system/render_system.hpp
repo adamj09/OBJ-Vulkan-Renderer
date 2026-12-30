@@ -29,9 +29,6 @@ private:
   void createDrawIndirectCommands();
   void createUniformBuffers();
 
-  void createVertexBuffers();
-  void createIndexBuffer();
-
   void setupDescriptorSets();
 
   void createGraphicsPipelineLayout();

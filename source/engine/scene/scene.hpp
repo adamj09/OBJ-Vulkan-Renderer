@@ -1,10 +1,10 @@
 #pragma once
 
 #include "engine/camera/camera.hpp"
-#include "engine/material/sampler/sampler.hpp"
-#include "engine/material/texture/texture.hpp"
 #include "engine/model/model.hpp"
 #include "engine/object/object.hpp"
+#include "engine/sampler/sampler.hpp"
+#include "engine/texture/texture.hpp"
 
 #include <unordered_map>
 
@@ -25,9 +25,6 @@ public:
   } sceneUniform;
 
   Scene();
-
-  void save();
-  void load();
 
   void loadModels(Device &device);
   void loadTexturesWithSampler(Device &device, unsigned int samplerId);
