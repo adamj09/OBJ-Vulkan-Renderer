@@ -30,10 +30,10 @@ void Texture::createTexture(std::string filepath) {
   int texWidth, texHeight, channels;
   stbi_uc *pixels = stbi_load(filepath.c_str(), &texWidth, &texHeight,
                               &channels, STBI_rgb_alpha);
-  if (!pixels)
+  if (!pixels) {
     std::cout << "Failed to load the following image file: " << filepath
               << "\nReason:" << "\t" << stbi_failure_reason() << '\n';
-
+  }
   void *pPixels = pixels;
   imageExtent = {static_cast<uint32_t>(texWidth),
                  static_cast<uint32_t>(texHeight)};

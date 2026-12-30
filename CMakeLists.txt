@@ -19,6 +19,7 @@ file(GLOB_RECURSE CPP_SOURCES CONFIGURE_DEPENDS
 add_executable(${PROJECT_NAME} ${CPP_SOURCES})
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/source)
+target_compile_definitions(${PROJECT_NAME} PRIVATE PROJECT_ROOT=\"${CMAKE_SOURCE_DIR}\")
 
 target_include_directories(${PROJECT_NAME} PRIVATE ${Stb_INCLUDE_DIR})
 target_link_libraries(${PROJECT_NAME} PRIVATE Vulkan::Vulkan glfw
@@ -26,36 +27,28 @@ target_link_libraries(${PROJECT_NAME} PRIVATE Vulkan::Vulkan glfw
     tinyobjloader::tinyobjloader
 )
 
-file(GLOB SHADER_SOURCES CONFIGURE_DEPENDS
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/*.vert"
-    "${CMAKE_CURRENT_SOURCE_DIR}/shaders/*.frag"
+file(GLOB GLSL_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/source/shaders/*.vert"
+    "${CMAKE_CURRENT_SOURCE_DIR}/source/shaders/*.frag"
 )
 
-set(SPIRV_OUTPUTS "")
-foreach(SHADER ${SHADER_SOURCES})
-    get_filename_component(FILE_NAME ${SHADER} NAME)
-    set(SPIRV_FILE "${CMAKE_CURRENT_BINARY_DIR}/shaders/${FILE_NAME}.spv")
+foreach(GLSL ${GLSL_SOURCES})
+    get_filename_component(FILE_NAME ${GLSL} NAME)
+    set(SPIRV "${PROJECT_SOURCE_DIR}/source/spirv_shaders/${FILE_NAME}.spv")
     add_custom_command(
-        OUTPUT ${SPIRV_FILE}
-        COMMAND ${CMAKE_COMMAND} -E make_directory "${CMAKE_CURRENT_BINARY_DIR}/shaders"
-        COMMAND Vulkan::glslc "${SHADER}" -o "${SPIRV_FILE}"
-        DEPENDS "${SHADER}"
+        OUTPUT ${SPIRV}
+        COMMAND ${CMAKE_COMMAND} -E make_directory "${PROJECT_SOURCE_DIR}/source/spirv_shaders/"
+        COMMAND Vulkan::glslc "${GLSL}" -o "${SPIRV}"
+        DEPENDS ${GLSL}
         COMMENT "Compiling shader ${FILE_NAME}"
         VERBATIM
     )
-    list(APPEND SPIRV_OUTPUTS ${SPIRV_FILE})
-endforeach()
-
-add_custom_target(CompileShaders DEPENDS ${SPIRV_OUTPUTS})
-add_dependencies(${PROJECT_NAME} CompileShaders)
-
-# Copy compile_commands.json to root on every build
-# so clangd can find it
+    list(APPEND SPIRV_BINARY_FILES ${SPIRV})
+endforeach(GLSL)
 
 add_custom_target(
-    CopyCompileCommands ALL
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-            "${CMAKE_CURRENT_BINARY_DIR}/compile_commands.json"
-            "${CMAKE_CURRENT_SOURCE_DIR}/build/compile_commands.json"
-    COMMENT "Copying compile_commands.json to build/"
+    Shaders
+    DEPENDS ${SPIRV_BINARY_FILES}
 )
+
+add_dependencies(${PROJECT_NAME} Shaders)

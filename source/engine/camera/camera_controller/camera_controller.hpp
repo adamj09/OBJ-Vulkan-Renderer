@@ -1,28 +1,30 @@
 #pragma once
 
-#include "engine/window/window.hpp"
 #include "engine/object/object.hpp"
 
-namespace Renderer{
-    class KeyboardMovementController {
-        public:
-            struct KeyMappings {
-                int moveLeft = GLFW_KEY_A;
-                int moveRight = GLFW_KEY_D;
-                int moveForward = GLFW_KEY_W;
-                int moveBackward = GLFW_KEY_S;
-                int moveUp = GLFW_KEY_SPACE;
-                int moveDown = GLFW_KEY_LEFT_CONTROL;
-                int lookLeft = GLFW_KEY_LEFT;
-                int lookRight = GLFW_KEY_RIGHT;
-                int lookUp = GLFW_KEY_UP;
-            int lookDown = GLFW_KEY_DOWN;
-        };
+#define GLFW_INCLUDE_VULKAN
+#include "GLFW/glfw3.h"
 
-        void moveInPlaneXZ(GLFWwindow* window, float dt, Object& object);
+namespace Renderer {
+class KeyboardMovementController {
+public:
+  struct KeyMappings {
+    int moveLeft = GLFW_KEY_A;
+    int moveRight = GLFW_KEY_D;
+    int moveForward = GLFW_KEY_W;
+    int moveBackward = GLFW_KEY_S;
+    int moveUp = GLFW_KEY_SPACE;
+    int moveDown = GLFW_KEY_LEFT_CONTROL;
+    int lookLeft = GLFW_KEY_LEFT;
+    int lookRight = GLFW_KEY_RIGHT;
+    int lookUp = GLFW_KEY_UP;
+    int lookDown = GLFW_KEY_DOWN;
+  };
 
-        KeyMappings keys{};
-        float moveSpeed{0};
-        float lookSpeed{0};
-    };
-}
+  void moveInPlaneXZ(GLFWwindow *window, float dt, Object &object);
+
+  KeyMappings keys{};
+  float moveSpeed{0};
+  float lookSpeed{0};
+};
+} // namespace Renderer

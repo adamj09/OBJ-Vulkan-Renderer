@@ -2,7 +2,6 @@
 
 #include "engine/device/device.hpp"
 
-#include <memory>
 #include <vector>
 
 namespace Renderer {
