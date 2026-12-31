@@ -1,5 +1,6 @@
 #include "render_system.hpp"
 
+#include "engine/scene/scene.hpp"
 #include "engine/swap_chain/swap_chain.hpp"
 
 #define GLM_FORCE_RADIANS
@@ -34,6 +35,7 @@ RenderSystem::~RenderSystem() {
   vkDestroyPipelineLayout(device.getDevice(), renderPipelineLayout, nullptr);
 }
 
+// TODO: move all this to Scene
 void RenderSystem::setupScene() {
   // All of the below is temporary scene setup for testing, these actions should
   // perhaps rathers be done in a menu by the user in future releases?
@@ -44,11 +46,11 @@ void RenderSystem::setupScene() {
   textureSamplerConfig.maxAnisotropy = 16.f;
   textureSamplerConfig.mipmapMode = VK_SAMPLER_MIPMAP_MODE_LINEAR;
   textureSamplerConfig.maxLod = 100.f;
-  scene.createSampler(device, textureSamplerConfig);
+  scene.createSampler(textureSamplerConfig);
 
   // Load assets
-  scene.loadTexturesWithSampler(device, 0);
-  scene.loadModels(device);
+  scene.loadTexturesWithSampler(0);
+  scene.loadModels();
 
   // Utah teapot
   scene.createObject();
@@ -77,16 +79,16 @@ void RenderSystem::setupScene() {
 void RenderSystem::createDrawIndirectCommands() {
   indirectCommands.clear();
 
-  for (uint32_t i = 0; i < scene.models.size(); i++) {
+  for (uint32_t i = 0; i < scene.meshes.size(); i++) {
     uint32_t currentInstanceCount = 0;
     for (uint32_t j = 0; j < scene.objects.size(); j++)
-      if (scene.objects.at(j).objectInfo.modelId == scene.models.at(i)->getId())
+      if (scene.objects.at(j).objectInfo.modelId == scene.meshes.at(i)->getId())
         currentInstanceCount++;
 
     VkDrawIndexedIndirectCommand newIndirectCommand;
     newIndirectCommand.firstIndex = 0;
     newIndirectCommand.firstInstance = totalInstanceCount;
-    newIndirectCommand.indexCount = scene.models.at(i)->getIndexCount();
+    newIndirectCommand.indexCount = scene.meshes.at(i)->getIndexCount();
     newIndirectCommand.instanceCount = currentInstanceCount;
     newIndirectCommand.vertexOffset = 0;
     indirectCommands.push_back(newIndirectCommand);
@@ -255,14 +257,6 @@ void RenderSystem::updateSceneUniform(Camera camera, uint32_t frameIndex) {
   scene.sceneUniform.view = camera.getView();
   scene.sceneUniform.inverseView = camera.getInverseView();
 
-  scene.sceneUniform.enableFrustumCulling = camera.enableFrustumCulling;
-  scene.sceneUniform.enableOcclusionCulling = false;
-
-  if (scene.sceneUniform.enableFrustumCulling)
-    scene.sceneUniform.viewBoundingBox = camera.createFrustumViewBounds();
-
-  scene.sceneUniform.instanceCount = totalInstanceCount;
-
   sceneUniformBuffers[frameIndex]->writeToBuffer(&scene.sceneUniform);
   sceneUniformBuffers[frameIndex]->flush();
 
@@ -300,14 +294,14 @@ void RenderSystem::drawScene(VkCommandBuffer commandBuffer,
         1, &globalPool->getSets()[frameIndex], 1, &dynamicOffset);
 
     VkBuffer vertexBuffer[] = {
-        scene.models.at(scene.objects.at(i).objectInfo.modelId)
+        scene.meshes.at(scene.objects.at(i).objectInfo.modelId)
             ->getVertexBuffer()};
     VkDeviceSize offsets[] = {0};
 
     vkCmdBindVertexBuffers(commandBuffer, 0, 1, vertexBuffer, offsets);
     vkCmdBindIndexBuffer(
         commandBuffer,
-        scene.models.at(scene.objects.at(i).objectInfo.modelId)
+        scene.meshes.at(scene.objects.at(i).objectInfo.modelId)
             ->getIndexBuffer(),
         0, VK_INDEX_TYPE_UINT32);
 

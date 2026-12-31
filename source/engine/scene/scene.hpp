@@ -1,12 +1,7 @@
 #pragma once
 
-#include "engine/camera/camera.hpp"
-#include "engine/model/model.hpp"
+#include "asset_manager/asset_manager.hpp"
 #include "engine/object/object.hpp"
-#include "engine/sampler/sampler.hpp"
-#include "engine/texture/texture.hpp"
-
-#include <unordered_map>
 
 namespace Renderer {
 class Scene {
@@ -15,35 +10,17 @@ public:
     glm::mat4 projection{1.f};
     glm::mat4 view{1.f};
     glm::mat4 inverseView{1.f};
-
-    BoundingBox viewBoundingBox;
-
-    bool enableOcclusionCulling = true;
-    bool enableFrustumCulling = true;
-
-    uint32_t instanceCount = 0;
   } sceneUniform;
 
-  Scene();
-
-  void loadModels(Device &device);
-  void loadTexturesWithSampler(Device &device, unsigned int samplerId);
-
+  Scene(Device &device, AssetManager &assetManager);
   void createObject();
-  void createSampler(Device &device, Sampler::SamplerConfig config);
-
   // Total objects in scene, can contain copies
   Object::Map objects;
 
-  // Samplers, does not contain copies (created by user indirectly and can be
-  // shared between textures)
-  std::unordered_map<unsigned int, std::shared_ptr<Sampler>> samplers;
-
-  // Raw assets, do not contain copies (loaded from files the user specifies)
-  std::unordered_map<unsigned int, std::shared_ptr<Model>> models;
-  std::unordered_map<unsigned int, std::shared_ptr<Texture>> textures;
-
   std::vector<VkDrawIndexedIndirectCommand> drawIndexedCommands;
-  std::vector<VkDrawIndirectCommand> drawCommands;
+
+private:
+  Device &device;
+  AssetManager &assetManager;
 };
 } // namespace Renderer

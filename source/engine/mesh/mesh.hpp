@@ -7,8 +7,14 @@
 
 namespace Renderer {
 // Class representing a 3D model
-class Model {
+class Mesh {
 public:
+  struct MeshInfo {
+    uint32_t indexCount;
+    uint32_t firstIndex;
+    int32_t vertexOffset;
+  } meshInfo;
+
   struct Vertex {
     glm::vec3 position{};
     glm::vec3 colour{};
@@ -26,14 +32,14 @@ public:
     }
   };
 
-  Model(Device &device, const std::string &filepath, unsigned int modelId);
+  Mesh(Device &device, const std::string &filepath, unsigned int meshId);
 
-  Model(const Model &) = delete;
-  Model &operator=(const Model &) = delete;
+  Mesh(const Mesh &) = delete;
+  Mesh &operator=(const Mesh &) = delete;
 
-  unsigned int getId() { return modelId; }
-  static std::unique_ptr<Model>
-  createModelFromFile(Device &device, const std::string &filepath);
+  uint64_t getId() { return meshId; }
+  static std::unique_ptr<Mesh>
+  createFromFile(Device &device, const std::string &filepath, uint64_t id);
 
   VkBuffer getVertexBuffer() { return vertexBuffer->getBuffer(); }
   VkBuffer getIndexBuffer() { return indexBuffer->getBuffer(); }
@@ -62,6 +68,6 @@ private:
   std::vector<Vertex> vertices{};
   std::vector<uint32_t> indices{};
 
-  unsigned int modelId;
+  uint64_t meshId;
 };
 } // namespace Renderer

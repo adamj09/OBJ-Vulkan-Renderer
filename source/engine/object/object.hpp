@@ -5,8 +5,7 @@
 #include <unordered_map>
 
 namespace Renderer {
-// TODO: maybe add a point light object to separate light functionality from
-// objects.
+
 struct PointLightComponent {
   float brightness = 0.0f; // How bright a light is, its intensity.
   float width = 0.0f;      // Width of the light beam.

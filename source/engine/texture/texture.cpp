@@ -9,7 +9,7 @@
 #include <stdexcept>
 
 namespace Renderer {
-Texture::Texture(Device &device, std::string filepath, unsigned int textureId)
+Texture::Texture(Device &device, std::string filepath, uint64_t textureId)
     : device{device}, textureId{textureId} {
   createTexture(filepath);
 }
@@ -21,9 +21,9 @@ Texture::~Texture() {
 }
 
 std::unique_ptr<Texture> Texture::createTextureFromFile(Device &device,
-                                                        std::string filepath) {
-  static unsigned int currentId = 0;
-  return std::make_unique<Texture>(device, filepath, currentId++);
+                                                        std::string filepath,
+                                                        uint64_t id) {
+  return std::make_unique<Texture>(device, filepath, id);
 }
 
 void Texture::createTexture(std::string filepath) {

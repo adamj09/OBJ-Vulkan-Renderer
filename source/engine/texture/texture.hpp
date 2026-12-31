@@ -8,14 +8,14 @@
 namespace Renderer {
 class Texture {
 public:
-  Texture(Device &device, std::string filepath, unsigned int textureId);
+  Texture(Device &device, std::string filepath, uint64_t textureId);
   ~Texture();
 
   Texture(const Texture &) = delete;
   Texture &operator=(const Texture &) = delete;
 
-  static std::unique_ptr<Texture> createTextureFromFile(Device &device,
-                                                        std::string filepath);
+  static std::unique_ptr<Texture>
+  createTextureFromFile(Device &device, std::string filepath, uint64_t id);
 
   VkImageView getTextureImageView() { return textureImageView; }
   uint32_t getMipLevels() { return mipLevels; }
@@ -42,6 +42,6 @@ private:
   VkExtent2D imageExtent;
   std::unique_ptr<Buffer> imageBuffer;
 
-  unsigned int textureId;
+  uint64_t textureId;
 };
 } // namespace Renderer

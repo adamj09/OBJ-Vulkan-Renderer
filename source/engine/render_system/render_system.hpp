@@ -42,7 +42,7 @@ private:
   Device &device;
   VkRenderPass renderPass;
 
-  Scene scene;
+  Scene scene{device};
 
   std::unique_ptr<ComputePipeline> cullPipeline;
   VkPipelineLayout cullPipelineLayout;
@@ -62,14 +62,6 @@ private:
 
   std::unique_ptr<DescriptorSetLayout> cullSetLayout;
   std::unique_ptr<DescriptorSetLayout> renderSetLayout;
-
-  std::unique_ptr<Buffer> vertexBuffer;
-  std::vector<Model::Vertex> vertices{};
-  uint32_t totalVertexCount = 0;
-
-  std::unique_ptr<Buffer> indexBuffer;
-  std::vector<uint32_t> indices{};
-  uint32_t totalIndexCount = 0;
 
   std::unique_ptr<Buffer> instanceBuffer;
 
